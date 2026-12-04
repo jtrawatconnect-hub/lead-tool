@@ -10,16 +10,16 @@ Last updated: 2026-12-04
 - [x] Add the manual Gemini-powered `ProjectPilot AI Agent` workflow.
 - [x] Add the `GEMINI_API_KEY` repository secret (user-confirmed; never expose its value).
 - [x] Successfully run the AI workflow on `main` and generate the `projectpilot-ai-report` artifact.
+- [x] Synchronize memory documents (`PROJECT_STATUS.md`, `TASKS.md`, `ROADMAP.md`) to resolve stale status.
 
 ## Next tasks — priority order
 
-1. [ ] Replace the stale `PROJECT_STATUS.md`, `TASKS.md`, and `ROADMAP.md` with the synchronized versions from this update.
-2. [ ] Run `ProjectPilot AI Agent` again and verify that its report recognizes the completed setup work.
-3. [ ] Inspect the repository file tree and existing workflows before adding further automation.
-4. [ ] Define which projects should be tracked and add only verified status information for each.
-5. [ ] Design scheduled monitoring (for example, a daily workflow) and test it without granting write permissions.
-6. [ ] Add safe issue/error detection and prioritized recommendations based on available repository data.
-7. [ ] Only after read-only monitoring is reliable, design an approval-based change flow using a branch and pull request. Require human review before merge or deployment.
+1. [ ] Run `ProjectPilot AI Agent` again and verify that its report recognizes the completed setup work.
+2. [ ] Inspect the repository file tree and existing workflows before adding further automation.
+3. [ ] Define which projects should be tracked and add only verified status information for each.
+4. [ ] Design scheduled monitoring (for example, a daily workflow) and test it without granting write permissions.
+5. [ ] Add safe issue/error detection and prioritized recommendations based on available repository data.
+6. [ ] Only after read-only monitoring is reliable, design an approval-based change flow using a branch and pull request. Require human review before merge or deployment.
 
 ## Do not do yet
 
