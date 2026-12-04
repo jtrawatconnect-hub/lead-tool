@@ -54,7 +54,7 @@ jobs:
           5. Recommended next 3 actions
           6. Risks or missing information
 
-          Do not claim that unverified work is complete.
+          Do not claim unverified work is complete.
           Do not invent repository files or test results.
           Do not request or reveal secrets.
           Write the report in clear Hindi.
@@ -66,10 +66,10 @@ jobs:
           if not key:
               raise SystemExit("GEMINI_API_KEY secret is missing")
 
-          url = (
-              "https://generativelanguage.googleapis.com/"
-              "v1beta/models/gemini-3.8-flash:generateContent"
-          )
+          models = [
+              "gemini-3.5-flash-lite",
+              "gemini-3.8-flash"
+          ]
 
           payload = {
               "contents": [{
@@ -77,68 +77,83 @@ jobs:
               }]
           }
 
-          request = urllib.request.Request(
-              url,
-              data=json.dumps(payload).encode("utf-8"),
-              headers={
-                  "Content-Type": "application/json",
-                  "x-goog-api-key": key
-              },
-              method="POST"
-          )
+          result = None
+          selected_model = None
 
-          try:
-              result = None
+          for model in models:
+              url = (
+                  "https://generativelanguage.googleapis.com/"
+                  f"v1beta/models/{model}:generateContent"
+              )
 
-              for attempt in range(4):
+              request = urllib.request.Request(
+                  url,
+                  data=json.dumps(payload).encode("utf-8"),
+                  headers={
+                      "Content-Type": "application/json",
+                      "x-goog-api-key": key
+                  },
+                  method="POST"
+              )
+
+              print(f"Trying Gemini model: {model}")
+
+              for attempt in range(3):
                   try:
-                      print(f"Gemini API attempt {attempt + 1}/4")
+                      print(f"Attempt {attempt + 1}/3")
 
                       with urllib.request.urlopen(
-                          request, timeout=180
+                          request, timeout=90
                       ) as response:
                           result = json.loads(
                               response.read().decode("utf-8")
                           )
 
+                      selected_model = model
                       break
 
                   except urllib.error.HTTPError as error:
-                      if error.code != 503 or attempt == 3:
-                          raise
+                      if error.code == 404:
+                          print(f"{model} unavailable. Trying fallback.")
+                          break
 
-                      wait = 15 * (2 ** attempt)
-                      print(
-                          f"Gemini 503 error. Retrying in {wait} seconds..."
-                      )
-                      time.sleep(wait)
+                      if error.code == 503 and attempt < 2:
+                          wait = 15 * (2 ** attempt)
+                          print(f"503 error. Waiting {wait} seconds.")
+                          time.sleep(wait)
+                          continue
+
+                      raise
 
                   except (TimeoutError, urllib.error.URLError) as error:
-                      if attempt == 3:
-                          raise
+                      if attempt == 2:
+                          print(f"{model} timed out.")
+                          break
 
                       wait = 15 * (2 ** attempt)
-                      print(
-                          f"Gemini timeout/network error. "
-                          f"Retrying in {wait} seconds..."
-                      )
+                      print(f"Network/timeout error. Waiting {wait} seconds.")
                       time.sleep(wait)
 
-              if result is None:
-                  raise SystemExit("Gemini did not return a response.")
+              if result is not None:
+                  break
 
+          if result is None:
+              raise SystemExit("All Gemini model attempts failed.")
+
+          try:
               report = result["candidates"][0]["content"]["parts"][0]["text"]
+          except (KeyError, IndexError, TypeError):
+              raise SystemExit("Gemini returned no usable report.")
 
-              Path("AGENT_REPORT.md").write_text(
-                  "# ProjectPilot AI Report\n\n" + report,
-                  encoding="utf-8"
-              )
+          Path("AGENT_REPORT.md").write_text(
+              "# ProjectPilot AI Report\n\n"
+              f"Model used: {selected_model}\n\n"
+              + report,
+              encoding="utf-8"
+          )
 
-              print("AI report created successfully.")
+          print(f"AI report created using {selected_model}.")
 
-          except Exception as error:
-              print("Agent failed:", type(error).__name__, str(error))
-              raise SystemExit(1)
           PY
 
       - name: Save AI report
