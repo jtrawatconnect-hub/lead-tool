@@ -1,19 +1,28 @@
-# Task Tracker
+# ProjectPilot AI — Tasks
 
-Status values: `TODO`, `IN_PROGRESS`, `BLOCKED`, `DONE`
+Last updated: 2026-12-04
 
-## Phase 1
-- [ ] `TODO` — Inspect current repository files and existing workflows.
-- [ ] `TODO` — Upload `/projectpilot/` documentation without overwriting existing files.
-- [ ] `TODO` — Verify GitHub connection and repository permissions.
-- [ ] `TODO` — Confirm which projects should be tracked first.
-- [ ] `TODO` — Fill in verified status for each selected project.
+## Completed
 
-## Later phases
-- [ ] `TODO` — Select AI tools and define shared handoff process.
-- [ ] `TODO` — Design safe GitHub Actions checks based on the real codebase.
-- [ ] `TODO` — Prototype pull-request-based AI code assistance.
-- [ ] `TODO` — Plan dashboard and notifications.
+- [x] Create the `lead-tool` GitHub repository.
+- [x] Add the seven ProjectPilot memory/documentation files under `projectpilot/`.
+- [x] Add and successfully run the ProjectPilot Memory Check workflow.
+- [x] Add the manual Gemini-powered `ProjectPilot AI Agent` workflow.
+- [x] Add the `GEMINI_API_KEY` repository secret (user-confirmed; never expose its value).
+- [x] Successfully run the AI workflow on `main` and generate the `projectpilot-ai-report` artifact.
 
-## Task update rules
-For each task, record an owner, date, evidence/link, and any blocker when known. Do not mark a task done merely because a plan or suggestion exists.
+## Next tasks — priority order
+
+1. [ ] Replace the stale `PROJECT_STATUS.md`, `TASKS.md`, and `ROADMAP.md` with the synchronized versions from this update.
+2. [ ] Run `ProjectPilot AI Agent` again and verify that its report recognizes the completed setup work.
+3. [ ] Inspect the repository file tree and existing workflows before adding further automation.
+4. [ ] Define which projects should be tracked and add only verified status information for each.
+5. [ ] Design scheduled monitoring (for example, a daily workflow) and test it without granting write permissions.
+6. [ ] Add safe issue/error detection and prioritized recommendations based on available repository data.
+7. [ ] Only after read-only monitoring is reliable, design an approval-based change flow using a branch and pull request. Require human review before merge or deployment.
+
+## Do not do yet
+
+- [ ] Do not give the agent write access to repository contents.
+- [ ] Do not let the agent merge pull requests or deploy automatically.
+- [ ] Do not put API keys, tokens, passwords, customer data, or `.env` files in the repository or reports.

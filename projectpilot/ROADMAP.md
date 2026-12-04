@@ -1,34 +1,49 @@
-# ProjectPilot AI Roadmap
+# ProjectPilot AI — Roadmap
 
-## Phase 1 — Shared Project Memory
-- [ ] Add this documentation folder to the repository.
-- [ ] Verify repository structure and access.
-- [ ] Confirm project inventory and current status with the owner.
-- [ ] Establish a simple update routine for status, tasks, decisions, and errors.
+Last updated: 2026-12-04
 
-## Phase 2 — AI Tool Workflow
-- [ ] Decide which AI tools will be used (for example ChatGPT and Claude).
-- [ ] Define a shared handoff format so each tool can read the same project notes.
-- [ ] Add only the integrations that are actually available and authorized.
-- [ ] Document what each integration can and cannot access.
+## Phase 1 — Shared project memory and manual AI report
+**Status: Core setup complete; memory synchronization is the immediate follow-up.**
 
-## Phase 3 — GitHub Automation
-- [ ] Inspect existing CI workflows before adding new ones.
-- [ ] Add non-destructive checks (format/lint/test) appropriate to the actual codebase.
-- [ ] Produce build/test summaries.
-- [ ] Avoid duplicate workflows and accidental deployments.
+- [x] Create the ProjectPilot documentation structure.
+- [x] Add the Memory Check GitHub Actions workflow and observe a successful run.
+- [x] Add the Gemini AI report workflow and repository secret.
+- [x] Generate the first `projectpilot-ai-report` artifact successfully on `main`.
+- [ ] Synchronize memory documents with verified completed work and confirm the next report is accurate.
 
-## Phase 4 — AI-assisted Changes
-- [ ] Create task branches and pull requests for proposed code changes.
-- [ ] Require human review before merging.
-- [ ] Keep secrets in approved secret storage, never in repository files.
-- [ ] Add rollback guidance for deployment changes.
+## Phase 2 — Repository inspection and project baseline
+**Status: Not started / not verified.**
 
-## Phase 5 — Dashboard and Notifications
-- [ ] Choose a hosting option and estimate ongoing costs.
-- [ ] Build a mobile-friendly project dashboard.
-- [ ] Add status/error notifications with user consent.
-- [ ] Add scheduled summaries only after the core workflow is reliable.
+- [ ] Review repository files and existing CI/build workflows.
+- [ ] Record the repository structure and identify the projects actually present.
+- [ ] Establish verified status, tests, known errors, and owners for each selected project.
 
-## Release principle
-Start with free or low-cost options where practical. Verify current limits and pricing before depending on a service. No automatic production deployment until explicitly approved by the owner.
+## Phase 3 — Read-only automatic monitoring
+**Status: Planned.**
+
+- [ ] Add a scheduled GitHub Actions trigger after repository inspection.
+- [ ] Collect only available, relevant repository signals (commits, workflow results, issues, and documented tasks).
+- [ ] Generate a dated report and retain it as an artifact.
+- [ ] Keep permissions read-only and test failure handling.
+
+## Phase 4 — Task and error intelligence
+**Status: Planned.**
+
+- [ ] Detect stale tasks and newly failed workflows from verified sources.
+- [ ] Prioritize blockers and recommend next actions.
+- [ ] Clearly distinguish verified facts from AI suggestions and unknowns.
+
+## Phase 5 — Human-approved code changes
+**Status: Planned; not authorized or implemented.**
+
+- [ ] Propose changes on a separate branch.
+- [ ] Open a pull request with a summary, evidence, and tests.
+- [ ] Require explicit human review and approval before merge.
+- [ ] Keep deployment manual unless separately reviewed and authorized.
+
+## Safety principles
+
+- Never commit secrets or private customer data.
+- Begin with read-only permissions.
+- Do not claim tests, inspections, or project completion unless verified.
+- Do not merge or deploy AI-generated changes without human approval.
