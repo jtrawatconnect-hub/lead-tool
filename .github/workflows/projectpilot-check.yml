@@ -1,0 +1,32 @@
+name: ProjectPilot Memory Check
+
+on:
+  push:
+    paths:
+      - "projectpilot/**"
+      - ".github/workflows/projectpilot-check.yml"
+  workflow_dispatch:
+
+jobs:
+  check-memory:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check ProjectPilot files
+        run: |
+          set -e
+          for file in \
+            README.md \
+            PROJECT_STATUS.md \
+            ROADMAP.md \
+            TASKS.md \
+            DECISIONS.md \
+            ERRORS.md \
+            SECURITY.md
+          do
+            test -f "projectpilot/$file"
+            echo "Found: $file"
+          done
+          echo "ProjectPilot memory check passed!"
