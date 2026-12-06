@@ -1,5 +1,3 @@
-export default {
-  async fetch(request, env) {
 async function signSession(password, expiry) {
   const key = await crypto.subtle.importKey(
     "raw",
@@ -154,8 +152,7 @@ export default {
       return Response.json({ ok: true }, {
         headers: {
           ...headers,
-          "Set-Cookie": pp_session=${expiry}.${signature}; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=28800
-        }
+         "Set-Cookie": `pp_session=${expiry}.${signature}; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=28800`
       });
     }
 
@@ -186,7 +183,7 @@ export default {
         {
           method: "POST",
           headers: {
-            "Authorization": Bearer ${env.GITHUB_TOKEN},
+            "Authorization": `Bearer ${env.GITHUB_TOKEN}`,
             "Accept": "application/vnd.github+json",
             "X-GitHub-Api-Version": "2022-11-28",
             "User-Agent": "ProjectPilot-Cloudflare"
