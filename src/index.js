@@ -149,13 +149,13 @@ export default {
       const expiry = Date.now() + 8 * 60 * 60 * 1000;
       const signature = await signSession(env.DASHBOARD_PASSWORD, expiry);
 
-      return Response.json({ ok: true }, {
-        headers: {
-          ...headers,
-          "Set-Cookie": pp_session=${expiry}.${signature}; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=28800
-        }
-      });
-    }
+     return Response.json({ ok: true }, {
+  headers: {
+    ...headers,
+    "Set-Cookie": `pp_session=${expiry}.${signature}; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=28800`
+  }
+});
+}
 
     const authenticated = await checkSession(request, env.DASHBOARD_PASSWORD);
 
