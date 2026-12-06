@@ -171,25 +171,58 @@ jobs:
                       selected_model = model
                       break
                   except urllib.error.HTTPError as error:
+                      # 404 means this model is unavailable for this API key;
+                      # move directly to the fallback model.
                       if error.code == 404:
-                          print(f"{model} unavailable; trying fallback.")
+                          print(f"{model} unavailable (HTTP 404); trying fallback.")
                           break
-                      if error.code in (429, 500, 502, 503, 504) and attempt < 2:
-                          wait = 15 * (2 ** attempt)
-                          print(f"HTTP {error.code}; waiting {wait}s.")
+
+                      # Retry temporary service/rate-limit failures. If all
+                      # attempts fail, leave this model and try the fallback
+                      # instead of terminating the entire workflow.
+                      if error.code in (408, 429, 500, 502, 503, 504):
+                          if attempt < 2:
+                              wait = 20 * (attempt + 1)
+                              retry_after = error.headers.get("Retry-After")
+                              if retry_after and retry_after.isdigit():
+                                  wait = min(int(retry_after), 90)
+                              print(
+                                  f"Temporary HTTP {error.code}; "
+                                  f"retry {attempt + 2}/3 after {wait}s."
+                              )
+                              time.sleep(wait)
+                              continue
+                          print(
+                              f"{model} failed after 3 attempts "
+                              f"(HTTP {error.code}); trying fallback."
+                          )
+                          break
+
+                      # Non-transient errors (for example 400 or 403) are
+                      # configuration/request errors; stop with a clear message.
+                      detail = error.read().decode("utf-8", errors="replace")[:1500]
+                      raise SystemExit(
+                          f"Gemini API returned HTTP {error.code}. "
+                          f"Check model access/API key/request. Details: {detail}"
+                      )
+                  except (TimeoutError, urllib.error.URLError) as error:
+                      if attempt < 2:
+                          wait = 20 * (attempt + 1)
+                          print(
+                              f"Network/timeout error; retry "
+                              f"{attempt + 2}/3 after {wait}s: {error}"
+                          )
                           time.sleep(wait)
                           continue
-                      raise
-                  except (TimeoutError, urllib.error.URLError) as error:
-                      if attempt == 2:
-                          print(f"Network error for {model}: {error}")
-                          break
-                      time.sleep(15 * (2 ** attempt))
+                      print(
+                          f"{model} network attempts exhausted; trying fallback."
+                      )
+                      break
               if result is not None:
                   break
 
           if result is None:
-              raise SystemExit("All Gemini model attempts failed.")
+              raise SystemExit("Both Gemini models failed after retries. This is likely temporary Gemini API availability/rate limiting (503/429), or model access. Wait a few minutes and rerun; do not change or expose GEMINI_API_KEY.")
 
           try:
               report = result["candidates"][0]["content"]["parts"][0]["text"]
