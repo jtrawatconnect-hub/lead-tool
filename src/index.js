@@ -1,3 +1,5 @@
+export default {
+  async fetch(request, env) {
 async function signSession(password, expiry) {
   const key = await crypto.subtle.importKey(
     "raw",
