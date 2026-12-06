@@ -162,17 +162,15 @@ jobs:
           name: projectpilot-ai-report
           path: AGENT_REPORT.md
           if-no-files-found: error
-          - name: Save report in GitHub reports folder
+
+      - name: Save report in GitHub reports folder
         run: |
           mkdir -p reports
           timestamp=$(date -u +"%Y-%m-%d_%H-%M-%S")
           report_file="reports/AGENT_REPORT_${timestamp}.md"
-
           cp AGENT_REPORT.md "$report_file"
-
           git config user.name "ProjectPilot AI"
           git config user.email "projectpilot-ai@users.noreply.github.com"
-
           git add "$report_file"
           git commit -m "Add ProjectPilot AI report ${timestamp}"
           git push
