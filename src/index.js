@@ -1,3 +1,5 @@
+export default {
+  async fetch(request, env) {
 async function signSession(password, expiry) {
   const key = await crypto.subtle.importKey(
     "raw",
@@ -208,3 +210,4 @@ export default {
     return Response.json({ error: "Not found" }, { status: 404 });
   }
 };
+
