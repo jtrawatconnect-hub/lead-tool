@@ -143,21 +143,21 @@ export default {
     if (request.method === "POST" && url.pathname === "/api/login") {
       const body = await request.json().catch(() => ({}));
       if (body.password !== env.DASHBOARD_PASSWORD) {
-        return Response.json({ error: "Incorrect password" }, { status: 401 });
-      }
+  return Response.json({ error: "Incorrect password" }, { status: 401 });
+}
 
-      const expiry = Date.now() + 8 * 60 * 60 * 1000;
-      const signature = await signSession(env.DASHBOARD_PASSWORD, expiry);
+const expiry = Date.now() + 8 * 60 * 60 * 1000;
+const signature = await signSession(env.DASHBOARD_PASSWORD, expiry);
 
-      return Response.json({ ok: true }, {
-        headers: {
-          ...headers,
-         "Set-Cookie": `pp_session=${expiry}.${signature}; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=28800`
-      });
-    }
+return Response.json({ ok: true }, {
+  headers: {
+    ...headers,
+    "Set-Cookie": `pp_session=${expiry}.${signature}; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=28800`
+  }
+});
+}
 
-    const authenticated = await checkSession(request, env.DASHBOARD_PASSWORD);
-
+const authenticated = await checkSession(request, env.DASHBOARD_PASSWORD);
     if (request.method === "GET" && url.pathname === "/api/me") {
       return authenticated
         ? Response.json({ authenticated: true })
