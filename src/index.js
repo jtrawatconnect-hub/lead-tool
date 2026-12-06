@@ -120,7 +120,6 @@ a{color:#8ab4ff}
 <h2>AI Agent Control</h2>
 <button id="runBtn" type="button">Run AI Agent</button>
 <button id="refreshBtn" type="button">Refresh</button>
-<button id="logoutBtn" type="button">Logout</button>
 <p id="actionMsg" class="muted"></p>
 </div>
 
@@ -147,6 +146,10 @@ a{color:#8ab4ff}
 <div class="card">
 <h2>Report Viewer</h2>
 <pre id="viewer">Select a report to view it.</pre>
+</div>
+
+<div class="card" style="text-align:center">
+<button id="logoutBtn" type="button">Logout</button>
 </div>
 </section>
 </main>
